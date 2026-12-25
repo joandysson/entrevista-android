@@ -9,7 +9,7 @@ int countpage = 2;
 
 class StarWarsApi {
   static Future<People> getAllPeople() async {
-    var response = await http.get(url);
+    var response = await http.get(Uri.parse(url));
     if (response.statusCode == 200) {
       People responseJson = People.fromJson(json.decode(response.body));
       if (responseJson.next != null) {
@@ -24,7 +24,7 @@ class StarWarsApi {
   }
 
   static Future favoriteId(int id) async {
-      final response = await http.post(favoriteUrl + id.toString());
+      final response = await http.post(Uri.parse(favoriteUrl + id.toString()));
       Map<String, dynamic> responseJson = jsonDecode(response.body);
       // List data = [responseJson];
       // print(data[0].status);
