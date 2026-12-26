@@ -54,7 +54,7 @@ class Read extends StatelessWidget {
                 ),
                 ButtonBar(
                   children: <Widget>[
-                    FlatButton(
+                    TextButton(
                       child: IconButton(icon: Icon(Icons.favorite_border), onPressed: () {}),
                       onPressed: () {/* ... */},
                     ),
